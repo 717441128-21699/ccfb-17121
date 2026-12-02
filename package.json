@@ -1,0 +1,26 @@
+{
+  "name": "gong-glide-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "京剧锣鼓大锣/小锣滑音（频率-振幅关系）分析与锤锣建议工具",
+  "type": "module",
+  "scripts": {
+    "build:worklet": "esbuild src/worklet/tracker.worklet.ts --bundle --format=esm --target=es2020 --outfile=public/worklet/tracker.worklet.js",
+    "dev": "npm run build:worklet && vite",
+    "build": "npm run build:worklet && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "verify": "tsx test/verify.ts",
+    "verify:report": "tsx test/verify.ts --json test/acceptance-report.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}
